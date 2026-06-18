@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.0 - 2026-06-18
+- Added `context(string $messageId)` method to `Message` — enables reply-to threading for all message types
+
 ## 1.3.0 - 2025-08-01
 - setting configs in the message class
 

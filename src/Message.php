@@ -46,6 +46,13 @@ abstract class Message implements \JsonSerializable
     protected ?string $apiVersion = null;
 
     /**
+     * WhatsApp message ID to reply to (context).
+     *
+     * @var string|null
+     */
+    protected ?string $contextMessageId = null;
+
+    /**
      * Set the access token used for authenticating API requests.
      *
      * @param string|null $accessToken Whatsapp access token.
@@ -106,6 +113,26 @@ abstract class Message implements \JsonSerializable
     public function getApiVersion(): ?string
     {
         return $this->apiVersion;
+    }
+
+    /**
+     * Set the WhatsApp message ID to reply to.
+     *
+     * @return $this
+     */
+    public function context(string $messageId): self
+    {
+        $this->contextMessageId = $messageId;
+
+        return $this;
+    }
+
+    /**
+     * @return string|null
+     */
+    public function getContextMessageId(): ?string
+    {
+        return $this->contextMessageId;
     }
 
     /**

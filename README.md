@@ -243,6 +243,15 @@ WhatsappVideoMessage::create()
     ->link('video url');
 ```
 
+### Reply to a message (context)
+
+Any message type supports reply threading via the `context()` method. Pass the WhatsApp message ID (`wamid`) of the message you want to reply to:
+
+```php
+WhatsappMessage::create('Got it, thanks!')
+    ->context('wamid.HBgNxxxxxxxxxxxx');
+```
+
 ### Sending multiple messages
 If you need to send multiple files (regardless of the message type)
 ```php
