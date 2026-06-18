@@ -98,16 +98,6 @@ class WhatsappDocumentMessage extends Message
     }
 
     /**
-     * Convert the object into something JSON serializable.
-     *
-     * @return array
-     */
-    public function jsonSerialize(): array
-    {
-        return $this->toArray();
-    }
-
-    /**
      * Returns message payload for JSON conversion.
      */
     public function toArray(): array

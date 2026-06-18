@@ -45,16 +45,6 @@ class WhatsappAudioMessage extends Message
     }
 
     /**
-     * Convert the object into something JSON serializable.
-     *
-     * @return array
-     */
-    public function jsonSerialize(): array
-    {
-        return $this->toArray();
-    }
-
-    /**
      * Returns message payload for JSON conversion.
      */
     public function toArray(): array
@@ -66,9 +56,9 @@ class WhatsappAudioMessage extends Message
         $message['type'] = $this->type;
 
         if ($this->mediaId) {
-            $message['document']['id'] = $this->mediaId;
+            $message['audio']['id'] = $this->mediaId;
         } elseif ($this->link) {
-            $message['document']['link'] = $this->link;
+            $message['audio']['link'] = $this->link;
         }
 
         return $message;

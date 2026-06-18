@@ -2,7 +2,6 @@
 
 namespace NotificationChannels\Whatsapp;
 
-use Illuminate\Support\Arr;
 use NotificationChannels\Whatsapp\Components\ButtonCtaUrl\ButtonCtaUrl;
 use NotificationChannels\Whatsapp\Components\ButtonCtaUrl\Header;
 use NotificationChannels\Whatsapp\Enums\ButtonType;
@@ -92,16 +91,6 @@ class WhatsappCtaUrlMessage extends Message
         $this->button = $button;
 
         return $this;
-    }
-
-    /**
-     * Convert the object into something JSON serializable.
-     *
-     * @return array
-     */
-    public function jsonSerialize(): array
-    {
-        return $this->toArray();
     }
 
     /**

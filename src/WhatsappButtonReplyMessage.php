@@ -2,10 +2,8 @@
 
 namespace NotificationChannels\Whatsapp;
 
-use Illuminate\Support\Arr;
 use NotificationChannels\Whatsapp\Components\ButtonReply\ButtonReply;
 use NotificationChannels\Whatsapp\Components\ButtonReply\Header;
-use NotificationChannels\Whatsapp\Enums\ButtonType;
 use NotificationChannels\Whatsapp\Exceptions\CouldNotCreateMessage;
 
 class WhatsappButtonReplyMessage extends Message
@@ -100,16 +98,6 @@ class WhatsappButtonReplyMessage extends Message
         return $this;
     }
 
-
-    /**
-     * Convert the object into something JSON serializable.
-     *
-     * @return array
-     */
-    public function jsonSerialize(): array
-    {
-        return $this->toArray();
-    }
 
     /**
      * Returns message payload for JSON conversion.

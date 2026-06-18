@@ -65,13 +65,13 @@ class WhatsappChannel
                 $message->to($to);
             }
 
-            $response = $this->whatsapp->send($message->toPayload());
+            $decoded = json_decode($this->whatsapp->send($message->toPayload())->getBody()->getContents(), true);
 
-            if (Arr::get($response, 'error')) {
-                throw CouldNotSendNotification::whatsappRespondedWithAnExceptionError($response);
+            if (Arr::get($decoded, 'error')) {
+                throw CouldNotSendNotification::whatsappRespondedWithAnExceptionError($decoded);
             }
 
-            $responses[] = json_decode($response->getBody()->getContents(), true);
+            $responses[] = $decoded;
         }
 
         return $responses;

@@ -14,11 +14,6 @@ class CouldNotSendNotification extends \Exception
         return new static("The communication with endpoint failed. Reason: {$error}");
     }
 
-    public static function serviceRespondedWithAnError($response)
-    {
-        return new static("Descriptive error message.");
-    }
-
     /**
      * Thrown when there's no page token provided.
      *
