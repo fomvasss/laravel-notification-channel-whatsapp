@@ -65,13 +65,7 @@ class WhatsappChannel
                 $message->to($to);
             }
 
-            $payload = $message->toArray();
-
-            if ($contextId = $message->getContextMessageId()) {
-                $payload['context'] = ['message_id' => $contextId];
-            }
-
-            $response = $this->whatsapp->send($payload);
+            $response = $this->whatsapp->send($message->toPayload());
 
             if (Arr::get($response, 'error')) {
                 throw CouldNotSendNotification::whatsappRespondedWithAnExceptionError($response);

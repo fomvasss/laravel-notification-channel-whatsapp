@@ -203,4 +203,20 @@ abstract class Message implements \JsonSerializable
      * @throws CouldNotCreateMessage
      */
     abstract public function toArray(): array;
+
+    /**
+     * Returns full API payload including context (reply-to) if set.
+     *
+     * @throws CouldNotCreateMessage
+     */
+    public function toPayload(): array
+    {
+        $payload = $this->toArray();
+
+        if ($this->contextMessageId !== null) {
+            $payload['context'] = ['message_id' => $this->contextMessageId];
+        }
+
+        return $payload;
+    }
 }
