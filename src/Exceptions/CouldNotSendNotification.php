@@ -7,11 +7,12 @@ use Illuminate\Support\Arr;
 
 class CouldNotSendNotification extends \Exception
 {
-    public static function whatsappRespondedWithAnExceptionError($response)
+    public static function whatsappRespondedWithAnExceptionError(array $response): self
     {
         $error = Arr::get($response, 'error');
+        $reason = is_array($error) ? ($error['message'] ?? json_encode($error)) : (string) $error;
 
-        return new static("The communication with endpoint failed. Reason: {$error}");
+        return new static("The communication with endpoint failed. Reason: {$reason}");
     }
 
     /**
