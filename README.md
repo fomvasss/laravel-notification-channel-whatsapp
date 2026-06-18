@@ -24,6 +24,7 @@ This package makes it easy to send notifications using the [Whatsapp Messenger](
       - [Location Message](#location-message)
       - [Location Request Message](#location-request-message)
       - [Reaction](#reaction)
+    - [Reply to a message (context)](#reply-to-a-message-context)
     - [Sending multiple messages](#sending-multiple-messages)
 - [Contributing](#contributing)
 - [License](#license)
@@ -245,10 +246,17 @@ WhatsappVideoMessage::create()
 
 ### Reply to a message (context)
 
-Any message type supports reply threading via the `context()` method. Pass the WhatsApp message ID (`wamid`) of the message you want to reply to:
+All message types support reply threading via `context()`. Pass the WhatsApp message ID (`wamid`) of the message you want to reply to — the recipient will see it as a quoted reply.
+
+- `context(string $messageId)`: WhatsApp message ID (`wamid`) to quote
 
 ```php
 WhatsappMessage::create('Got it, thanks!')
+    ->context('wamid.HBgNxxxxxxxxxxxx');
+
+// Works on any message type
+WhatsappImageMessage::create('Here is the photo')
+    ->link('https://example.com/photo.jpg')
     ->context('wamid.HBgNxxxxxxxxxxxx');
 ```
 
